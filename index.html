@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANPR systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#ffffff;--ink:#16283a;--sub:#5a6670;--line:#d6dee6;--hero:#1f3b57;--lime:#eaf2f8;--accent:#2b6a99}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1823;--card:#172635;--ink:#eef3f8;--sub:#a9b7c4;--line:#263a4d}}
+:root[data-theme=light]{--bg:#f6f8fa;--card:#ffffff;--ink:#16283a;--sub:#5a6670;--line:#d6dee6}
+:root[data-theme=dark]{--bg:#0e1823;--card:#172635;--ink:#eef3f8;--sub:#a9b7c4;--line:#263a4d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f8fa;background:var(--bg);color:#16283a;color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:#1f3b57;color:#fff;padding:44px 0 72px}
+.plate{display:inline-block;background:#fff;color:#1f3b57;font:700 15px/1 Inter,sans-serif;letter-spacing:2px;padding:9px 14px;border-radius:6px;border:2px solid #eaf2f8;margin-bottom:20px}
+h1{font:700 40px/1.08 Inter,sans-serif;margin:0 0 14px;max-width:18ch}
+@media(min-width:700px){h1{font-size:52px}}
+.lead{margin:0;font-size:17px;color:#eaf2f8;max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stats span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 13px;border-radius:999px;font-size:14px}
+main{margin-top:-44px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;background:var(--card);border:1px solid #d6dee6;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(20,45,70,.09)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.num{flex:none;width:44px;height:44px;border-radius:12px;background:#245b83;color:#eaf2f8;display:flex;align-items:center;justify-content:center;font:700 20px/1 sans-serif}
+.vendor{font-size:13px;color:var(--sub);margin:0}
+h2{font:700 21px/1.2 Inter,sans-serif;margin:2px 0 0}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;color:#245b83;background:#eaf2f8;border:1px solid #c8d8e6;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.desc{margin:0 0 14px;color:var(--ink)}
+ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px}
+li{position:relative;padding-left:20px;color:var(--sub);font-size:15px}
+li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:#2b6a99}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;border-radius:12px;background:#245b83;color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{background:#eaf2f8;color:#1f3b57}}
+.btn small{font-weight:400;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:#1f3b57;color:#fff;outline:3px solid #eaf2f8;outline-offset:2px}
+footer{color:var(--sub);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="plate">ANPR · ALPR</div>
+<h1>Number plate recognition systems</h1>
+<p class="lead">Five systems and resources for reading vehicle licence plates automatically, from ready-made software to developer tools. Tap a card's button to visit the official page.</p>
+<div class="stats"><span>5 systems</span><span>Software, platforms and docs</span><span>Includes Egypt-ready ALPR</span></div>
+</div></header>
+<main><div class="wrap">
+<div class="grid" id="grid"></div>
+</div></main>
+<footer><div class="wrap">All links open on each vendor's official website.</div></footer>
+<script>
+{
+const items=[
+{v:"Rekor",t:"Rekor Scout",tag:"ALPR software",d:"AI-powered software that turns standard IP and traffic cameras into plate readers.",p:["Reads plates plus vehicle make, model and colour","Alerts on vehicles of interest","Runs on existing cameras"],u:"https://www.rekor.ai/software/scout"},
+{v:"Rekor",t:"Rekor developer docs",tag:"For developers",d:"Developer documentation for Rekor CarCheck, an API that reads plates and vehicle details from images, for use in your own apps.",p:["API reference and overview","Send an image, get plate and vehicle data back","Build custom ANPR solutions"],u:"https://docs.rekor.ai/developers"},
+{v:"Genetec",t:"AutoVu",tag:"Enterprise platform",d:"Genetec's ALPR system, part of the Security Center unified security platform.",p:["Fixed and vehicle-mounted cameras","Parking, law enforcement and access control","Works with video and access systems"],u:"https://www.genetec.com/products/unified-security/autovu"},
+{v:"Hikvision",t:"Search and export ANPR events",tag:"Camera documentation",d:"Hikvision's guide to finding recorded plate-recognition events and exporting them from its system.",p:["Search past ANPR events","Export results for reports","Reference for operators and installers"],u:"https://enpinfo.hikvision.com/hkwsen/unzip/20250213151158_56196_doc/GUID-58B4C2B1-EB29-4305-8117-A4601E432181.html"},
+{v:"Plate Recognizer",t:"ALPR for Egypt",tag:"Regional ALPR",d:"Plate Recognizer's engine tuned for Egyptian licence plates, including Arabic characters.",p:["Supports Egyptian plate formats","Cloud API or on-premise options","Works with images and video"],u:"https://platerecognizer.com/alpr-for-egypt/"}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('grid').innerHTML=items.map((x,i)=>'<article class="card"><div class="top"><div class="num">'+(i+1)+'</div><div><p class="vendor">'+e(x.v)+'</p><h2>'+e(x.t)+'</h2></div></div><span class="tag">'+e(x.tag)+'</span><p class="desc">'+e(x.d)+'</p><ul>'+x.p.map(p=>'<li>'+e(p)+'</li>').join('')+'</ul><a class="btn" href="'+e(x.u)+'" target="_blank" rel="noopener"><span>Visit website</span><small>'+e(x.u.split('/')[2])+'</small></a></article>').join('');
+}
+</script>
+</body>
+</html>
